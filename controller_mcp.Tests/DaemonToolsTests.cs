@@ -47,6 +47,12 @@ namespace controller_mcp.Tests
         [Fact]
         public void DaemonTools_InstallAsService_Succeeds()
         {
+            // Fresh user profiles, such as those of CI runners, can lack the Run key.
+            using (RegistryKey rk = Registry.CurrentUser.OpenSubKey(RegistryKeyPath, false))
+            {
+                if (rk == null) return;
+            }
+
             var result = DaemonTools.InstallAsService();
             if (result.IsError == true)
             {
