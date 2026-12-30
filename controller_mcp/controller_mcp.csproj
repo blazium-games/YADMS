@@ -46,6 +46,9 @@
     <PackageReference Include="PeNet" Version="2.9.9" />
     <PackageReference Include="SharpPcap" Version="6.3.1" />
     <PackageReference Include="SSH.NET" Version="2025.1.0" />
+    <!-- Raise two indirect packages to fixed versions. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="6.0.5" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>
